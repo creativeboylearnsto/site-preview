@@ -370,36 +370,17 @@
         <p class="label">A look inside</p>
         <h2 class="sc-display sc-display--md">Gray House</h2>
         <p class="scene"><span>The sea in the window before you have found your sandals.</span><span>Dinner from your own kitchen, the door left open to the breeze.</span><span>A queen bed, the air-con on low, the afternoon slipping by.</span></p>
+        <p class="flow__hint">Tap a photo to see it larger</p>
       </header>
-      <!-- logo stands in until the Gray House photos arrive; swap for a .flow gallery then -->
-      <figure class="gray-mark" data-sc-in role="img" aria-label="Camotes Village logo: a palm, the sun and the sea. Photos of the Gray House are coming soon.">
-        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
-          <defs>
-            <mask id="sun-cutout-mono">
-              <rect width="400" height="400" fill="white" />
-              <g stroke="black" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="black">
-                <path d="M148 118 C182 88, 232 95, 256 128 C222 114, 185 114, 148 118 Z" />
-                <path d="M148 118 C192 122, 222 155, 222 198 C202 166, 178 142, 148 118 Z" />
-              </g>
-            </mask>
-          </defs>
-          <g fill="currentColor">
-            <path mask="url(#sun-cutout-mono)" d="M198 232 C175 182, 192 115, 245 92 C298 70, 355 102, 362 160 C366 186, 360 208, 350 222 C302 204, 245 208, 198 232 Z" />
-            <path d="M146 120 C125 162, 114 212, 116 254 C117 260, 142 260, 144 253 C136 212, 140 165, 152 124 Z" />
-            <path d="M148 118 C134 78, 102 52, 78 55 C98 66, 112 82, 118 96 L108 93 L116 105 C128 110, 138 114, 148 118 Z" />
-            <path d="M148 118 C156 76, 184 48, 210 50 C192 62, 180 78, 174 92 L185 88 L176 101 C166 107, 156 113, 148 118 Z" />
-            <path d="M146 118 C104 102, 62 112, 44 136 C66 126, 88 124, 106 126 L94 134 L112 133 C124 128, 136 122, 146 118 Z" />
-            <path d="M148 118 C184 88, 232 94, 256 128 C234 116, 212 112, 192 113 L204 122 L185 119 C172 118, 160 118, 148 118 Z" />
-            <path d="M146 120 C104 134, 78 164, 76 192 C92 174, 108 160, 122 152 L114 164 L128 155 C135 144, 141 132, 146 120 Z" />
-            <path d="M148 122 C134 152, 136 184, 152 204 C156 184, 158 166, 157 150 L164 160 L162 144 C158 136, 153 128, 148 122 Z" />
-            <path d="M148 118 C192 122, 222 155, 222 198 C206 176, 192 158, 178 146 L186 160 L172 148 C163 138, 155 128, 148 118 Z" />
-            <path d="M82 256 C142 276, 195 256, 248 236 C288 220, 328 224, 362 246 C366 249, 362 256, 355 255 C322 244, 286 244, 248 258 C194 278, 138 294, 80 264 C75 261, 77 254, 82 256 Z" />
-            <path d="M106 302 C160 318, 206 298, 254 280 C288 267, 322 268, 348 282 C352 284, 349 294, 342 296 C316 290, 286 292, 254 304 C206 322, 156 336, 104 310 C99 307, 101 300, 106 302 Z" />
-            <path d="M152 342 C194 352, 232 338, 268 324 C290 315, 310 314, 324 318 C328 319, 324 328, 316 334 C272 364, 204 374, 150 348 C146 346, 148 341, 152 342 Z" />
-          </g>
-        </svg>
-        <figcaption>Photos coming soon</figcaption>
-      </figure>
+      <div class="flow" data-flow>
+        <div class="flow__row" role="group" aria-label="Photos of the Gray House">
+          <button class="flow__card flow__card--half" type="button" style="--pos:50% 50%"><img src="media/web/gray-kitchen.jpg" alt="The full kitchen: wood cabinets, a granite counter with a kettle and sink under a window, a microwave over the fridge, and a small green dining table" loading="lazy"><span class="flow__cap">The kitchen</span></button>
+          <button class="flow__card flow__card--half" type="button" style="--pos:50% 55%"><img src="media/web/gray-kitchen-bed.jpg" alt="The kitchen and the bed in one bright room, a ceiling fan above and sliding doors to the porch" loading="lazy"><span class="flow__cap">Kitchen and bed</span></button>
+          <button class="flow__card flow__card--full" type="button" style="--pos:50% 42%"><img src="media/web/gray-bed.jpg" alt="A queen bed with a floral cover and rolled towels under a painting of a boy on a carabao, sliding doors and sheer curtains open to the garden" loading="lazy"><span class="flow__cap">The bed</span></button>
+          <button class="flow__card flow__card--half" type="button" style="--pos:50% 60%"><img src="media/web/gray-room.jpg" alt="The room from the bed: a ceiling fan, air-con, the dining table by the window and the kitchen along the wall" loading="lazy"><span class="flow__cap">The room</span></button>
+          <button class="flow__card flow__card--half" type="button" style="--pos:50% 50%"><img src="media/web/gray-bath.jpg" alt="The bathroom: grey stone-look tiles, a wood vanity with a round lit mirror, and a walk-in shower behind a chevron curtain" loading="lazy"><span class="flow__cap">The bathroom</span></button>
+        </div>
+      </div>
       <dl class="flow__facts" data-sc-in>
         <dt>Sleeps</dt><dd>2 · more guests? <a href="inquire.html">Ask us</a></dd>
         <dt>Bed</dt><dd>Queen</dd>
