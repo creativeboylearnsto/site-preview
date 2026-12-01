@@ -16,9 +16,10 @@
 <link rel="stylesheet" href="photo-focus.css">
 <style>
   .map { margin: 0; }
-  .map iframe { width: 100%; aspect-ratio: 16 / 8; border: 0; display: block; filter: saturate(0.55) sepia(0.12); background: var(--sc-surface); border-radius: var(--r-lg); }
+  .map img { width: 100%; height: auto; display: block; border-radius: var(--r-lg); } /* the whole map shows, uncropped: Cebu, Leyte and Bohol all in view */
   .routes li { display: grid; grid-template-columns: 11rem 1fr; gap: var(--sc-4); }
   .routes b { font-weight: 500; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; padding-top: 0.2rem; }
+  .todo-h { font-size: clamp(2.6rem, 1.6rem + 3.2vw, 4.4rem); line-height: 1.05; margin: 0; }
   .todo { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.4vw, 2rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
   .todo .photo { aspect-ratio: 4 / 5; }
   .todo h2 { font-size: var(--sc-t-xl); margin: var(--sc-4) 0 var(--sc-2); }
@@ -27,7 +28,6 @@
   .tours { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .tours__photo { aspect-ratio: 4 / 3; }
   @media (max-width: 860px) {
-    .map iframe { aspect-ratio: 4 / 5; }
     .todo { grid-template-columns: 1fr 1fr; }
     .routes li { grid-template-columns: 1fr; gap: var(--sc-1); }
     .tours { grid-template-columns: 1fr; }
@@ -81,8 +81,8 @@
 
 <section class="block sc-wrap" aria-label="Map">
   <figure class="map" data-sc-in>
-    <iframe title="Map of the Camotes Islands" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=124.24%2C10.55%2C124.50%2C10.75&amp;layer=mapnik"></iframe>
-    <figcaption>The Camotes Islands. Camotes Village is on Poro: <a href="https://maps.app.goo.gl/2XbyZts8r2YNd3Pr9" target="_blank" rel="noopener">open the exact pin in Google Maps</a>.</figcaption>
+    <img src="media/web/map-camotes-region.jpg" width="2000" height="1565" alt="Map of the central Visayas: the Camotes Islands in the middle of the Camotes Sea, with Cebu to the west, Leyte to the east and Bohol to the south; a red pin marks Camotes Village on Poro" loading="lazy">
+    <figcaption>The Camotes Islands sit between Cebu, Leyte and Bohol. Camotes Village is on Poro: <a href="https://maps.app.goo.gl/2XbyZts8r2YNd3Pr9" target="_blank" rel="noopener">open the exact pin in Google Maps</a>. Map: Google.</figcaption>
   </figure>
 </section>
 
@@ -95,23 +95,22 @@
     <ul class="lines routes" data-sc-in data-sc-stagger="50">
       <li><b>Cebu City to Poro</b><span>Fast ferry from Cebu City's Pier 1, about an hour and a half.</span></li>
       <li><b>Danao to Consuelo</b><span>Ferry from Danao port, about an hour north of Cebu City by bus or car. The crossing takes one to two hours and lands in San Francisco.</span></li>
-      <li><b>Port to the village</b><span><em class="placeholder">pickup options and which port is closer</em></span></li>
-      <li><b>A tip</b><span><em class="placeholder">tip about boat schedules</em></span></li>
+      <li><b>Port to the village</b><span>Tell us which ferry you're taking <a href="inquire.html">when you inquire</a>, and we'll help you plan the last stretch to the village.</span></li>
     </ul>
   </div>
 </section>
 
 <section class="block sc-wrap ground-linen" aria-labelledby="do-h">
-  <p class="label" id="do-h" data-sc-in>Things to do</p>
+  <h2 class="sc-display todo-h" id="do-h" data-sc-in>Things to do</h2>
   <div class="todo" data-sc-in data-sc-stagger="70">
-    <article><figure class="photo"><img src="media/web/26-lake-danao.jpg" alt="Lake Danao: pedal boats moored below a forested shore, a red viewing tower above the trees" loading="lazy"></figure><h2 class="sc-display">Lake Danao</h2><p class="sc-body">A freshwater lake on Pacijan, with kayaks and paddle boats.</p></article>
+    <article><figure class="photo"><img src="media/web/27-bukilat-cave.jpg" alt="Bukilat Cave: visitors in hard hats wading through shallow water under openings in the cave roof" loading="lazy"></figure><h2 class="sc-display">Bukilat Cave</h2><p class="sc-body">On Poro, where light falls through the ceiling into the water. Best around midday.</p></article>
     <article><figure class="photo"><img src="media/web/66-lake-danao-zipline.jpg" alt="A smiling guest in a helmet waving from the zip line high above Lake Danao" loading="lazy" style="object-position: 58% 50%"></figure><h2 class="sc-display">Zip line at Lake Danao</h2><p class="sc-body">Glide across the lake on the zip line, the water wide and still below you.</p></article>
     <article><figure class="photo"><img src="media/web/29-santiago-bay.jpg" alt="Santiago Bay from above: a wide white-sand beach, clear shallows and deep blue water" loading="lazy"></figure><h2 class="sc-display">Santiago Bay</h2><p class="sc-body">The island's best-known beach, for swimming and snorkelling.</p></article>
     <article><figure class="photo"><img src="media/web/65-bakhaw-beach.jpg" alt="Bakhaw Beach in late light: tall coconut palms, soft sand and calm water with people wading" loading="lazy" style="object-position: 40% 50%"></figure><h2 class="sc-display">Bakhaw Beach</h2><p class="sc-body">Coconut palms, soft sand and calm water. Come late in the day for the light.</p></article>
     <article><figure class="photo"><img src="media/web/67-tulang-diot-snorkel.jpg" alt="A snorkeller gliding over seagrass toward a sea turtle in clear turquoise water" loading="lazy" style="object-position: 40% 60%"></figure><h2 class="sc-display">Snorkelling at Tulang Diot</h2><p class="sc-body">Clear, shallow water over seagrass, where you might share the view with a sea turtle.</p></article>
     <article><figure class="photo"><img src="media/web/64-andrade-ambakon-lagoon.jpg" alt="From above: a swimmer in a clear green lagoon set into rock, framed by trees" loading="lazy" style="object-position: 50% 44%"></figure><h2 class="sc-display">Andrade Ambakon</h2><p class="sc-body">Lagoon swimming in a clear pool set into the rocks, shaded by trees.</p></article>
     <article><figure class="photo"><img src="media/web/68-motorbike-coast-road.jpg" alt="A scooter parked on a coastal road, palms and green brush along the rail, the sea glittering beyond" loading="lazy" style="object-position: 50% 55%"></figure><h2 class="sc-display">Motorbiking around the island</h2><p class="sc-body">Rent a motorbike at the village and follow the coast road, the sea beside you most of the way.</p></article>
-    <article><figure class="photo"><img src="media/web/27-bukilat-cave.jpg" alt="Bukilat Cave: visitors in hard hats wading through shallow water under openings in the cave roof" loading="lazy"></figure><h2 class="sc-display">Bukilat Cave</h2><p class="sc-body">On Poro, where light falls through the ceiling into the water. Best around midday.</p></article>
+    <article><figure class="photo"><img src="media/web/69-agora-market.jpg" alt="A busy covered public market: stalls of bananas, toys and snacks, a bunch of balloons, and shoppers walking through" loading="lazy" style="object-position: 45% 50%"></figure><h2 class="sc-display">Agora Public Market</h2><p class="sc-body">A busy covered market for fruit, fish and fresh produce, and a good look at everyday island life.</p></article>
     <article><figure class="photo"><img src="media/web/28-timubo-cave.jpg" alt="Timubo Cave: a clear turquoise spring pool under a low rock ceiling, lit by lamps" loading="lazy"></figure><h2 class="sc-display">Timubo Cave</h2><p class="sc-body">Steps down to a cold, clear spring pool.</p></article>
   </div>
 </section>
@@ -123,7 +122,7 @@
       <p class="label" id="tours-h">Guided tours</p>
       <p class="statement">We can arrange island tours with trusted local guides.</p>
       <p class="sc-body">Caves, the lake and the beaches, with a local guide who knows the way.</p>
-      <p class="sc-body"><em class="placeholder">How to book a tour</em></p>
+      <p class="sc-body">Ask us about a tour <a href="inquire.html">when you inquire</a>.</p>
     </div>
   </div>
 </section>
@@ -134,7 +133,7 @@
     <p>Tell us when you're thinking of coming.</p>
     <div class="band__actions">
       <a class="btn" href="inquire.html">Start an inquiry</a>
-      <a class="textlink" href="stay.html#rates">Long stays &amp; rates</a>
+      <a class="textlink" href="stay.html#long-stays">Long stays</a>
     </div>
   </div>
 </section>

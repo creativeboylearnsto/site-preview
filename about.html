@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About Us · Camotes Village</title>
-<meta name="description" content="The story of Camotes Village, six cottages in a quiet garden on a cliffside property in Poro, Camotes Islands.">
+<meta name="description" content="The story behind Camotes Village: after more than 40 years in education, owner John DeFelice made Camotes Island home and built a peaceful residential retreat to share it.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%234E5B3B'/><circle cx='16' cy='18' r='6' fill='%23E8E3D9'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +15,27 @@
 <link rel="stylesheet" href="bar.css">
 <link rel="stylesheet" href="photo-focus.css">
 <style>
+  /* banner: the gazebo on the cliff, full width, darkened, with "About Us" centred over it */
+  .ab-hero { position: relative; margin: clamp(10px, 1.2vw, 18px); border-radius: 18px; overflow: hidden; height: clamp(320px, 56vh, 560px); display: grid; place-items: center; }
+  .ab-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .ab-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46, 53, 38, 0.30) 0%, rgba(46, 53, 38, 0.55) 55%, rgba(30, 36, 24, 0.85) 100%); } /* the site green, deepening towards the bottom */
+  .ab-hero__title { z-index: 1; }
+  .ab-hero__title { position: relative; margin: 0; color: #F4F1E8; font-size: clamp(3rem, 1.6rem + 6vw, 7.5rem); line-height: 1; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
   .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .ab-grid h1 { font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.8rem); }
-  .ab-lede { margin-top: 1.4rem; max-width: 30rem; }
+  .ab-grid h2 { font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.8rem); }
+  .ab-lede { margin-top: 1.4rem; max-width: 32rem; }
   .ab-photo { margin: 0; }
-  .ab-photo img { width: 100%; height: auto; display: block; }
-  .statement { font: 300 var(--sc-t-2xl)/1.15 var(--sc-font-display); margin: 0; max-width: 22ch; }
-  @media (max-width: 860px) { .ab-grid { grid-template-columns: 1fr; } }
+  .ab-photo img { width: 100%; height: auto; display: block; filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45)); } /* the photo stack, cut out of its green backdrop, casts its own shadow */
+  .ab-text { max-width: 36rem; }
+  .statement { font: 300 var(--sc-t-2xl)/1.2 var(--sc-font-display); margin: 0; max-width: 24ch; }
+  .ab-close__in { display: grid; grid-template-columns: minmax(0, 0.8fr) 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; max-width: 1000px; margin: 0 auto; }
+  .ab-owner { margin: 0; aspect-ratio: 1 / 1; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55); }
+  .ab-owner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .ab-name { margin: 1.8rem 0 0; font: 500 13px/1.4 var(--sc-font-text, "Jost", sans-serif); letter-spacing: 0.16em; text-transform: uppercase; }
+  .ab-name span { display: block; margin-top: 0.3rem; font-weight: 400; letter-spacing: 0.08em; text-transform: none; color: var(--sc-ink-soft); font-size: 14px; }
+  .ab-sign { margin: 1.6rem 0 0; font: 300 clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem)/1.3 var(--sc-font-display); }
+  .ab-sign em { color: var(--sc-accent, #C9A97A); }
+  @media (max-width: 860px) { .ab-grid, .ab-close__in { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="t-morning">
@@ -57,54 +71,60 @@
   </details>
 </header>
 <main id="main">
-<section class="head sc-wrap ab-head">
+<section class="ab-hero" aria-labelledby="ab-title">
+  <img src="media/web/pg-cliff-gazebo.jpg" alt="Camotes Village from the sea: the thatched gazebo on a green limestone cliff above clear turquoise water" fetchpriority="high">
+  <div class="ab-hero__shade" aria-hidden="true"></div>
+  <h1 class="ab-hero__title" id="ab-title">About Us</h1>
+</section>
+
+<section class="block sc-wrap ab-head">
   <div class="ab-grid">
     <div data-sc-in data-sc-stagger="70">
-      <p class="label">About us</p>
-      <h1 class="sc-display">Six cottages, <em>one quiet garden.</em></h1>
-      <p class="sc-body ab-lede"><em class="placeholder">A short opening line about the village: who you are and why you built it. Text to come.</em></p>
+      <p class="label">Our story</p>
+      <h2 class="sc-display">The story behind <em>Camotes Village.</em></h2>
+      <p class="sc-body ab-lede">After more than 40 years in education as a teacher and school principal, I wanted retirement to be the beginning of a new life. I chose Camotes Island as my permanent home, drawn to its natural beauty, the warmth of its people, and the simplicity of island life.</p>
     </div>
-    <figure class="ab-photo" data-sc-in><img src="media/web/about-postcard.jpg" alt="A stack of old photo prints on green felt; the top one shows the main house behind the pool, a palm in a coral-stone planter and the lawn" fetchpriority="high"></figure>
+    <figure class="ab-photo" data-sc-in><picture><source srcset="media/web/about-postcard-cut.webp" type="image/webp"><img src="media/web/about-postcard-cut.png" alt="A stack of old photo prints; the top one shows the main house behind the pool, a palm in a coral-stone planter and the lawn" loading="lazy"></picture></figure>
   </div>
 </section>
 
 <section class="block sc-wrap">
   <div class="split">
-    <div data-sc-in><p class="label">Our story</p></div>
+    <div data-sc-in><p class="label">How it began</p></div>
     <div class="sc-stack" data-sc-in data-sc-stagger="60">
-      <p class="statement"><em class="placeholder">How it started, in one sentence.</em></p>
-      <p class="sc-body"><em class="placeholder">When and how the village began, who built it, and how it grew to six cottages. Text to come.</em></p>
+      <p class="sc-body ab-text">As I began creating my own home, I wanted to create something others could enjoy as well. That vision became Camotes Village — a peaceful residential retreat where people can relax, reconnect, and experience island life at their own pace.</p>
     </div>
   </div>
 </section>
 
 <section class="block sc-wrap ground-linen">
   <div class="split">
-    <div data-sc-in><p class="label">Who looks after you</p></div>
+    <div data-sc-in><p class="label">Hospitality</p></div>
     <div class="sc-stack" data-sc-in data-sc-stagger="60">
-      <p class="sc-body"><em class="placeholder">The owner and the team on site: names, roles, and how guests reach them. Text to come.</em></p>
+      <p class="statement">My philosophy of hospitality is simple: people should feel genuinely welcome, comfortable, and at home.</p>
+      <p class="sc-body ab-text">Camotes Village combines the comforts of a private home, the beauty of a tropical island, and the warmth of a small community.</p>
     </div>
   </div>
 </section>
 
-<section class="block sc-wrap">
-  <div class="split">
-    <div data-sc-in><p class="label">What we care about</p></div>
-    <ul class="lines" data-sc-in data-sc-stagger="40">
-      <li><em class="placeholder">A value that matters to you</em></li>
-      <li><em class="placeholder">Another value</em></li>
-      <li><em class="placeholder">A third value</em></li>
-    </ul>
+<section class="block sc-wrap ab-close">
+  <div class="ab-close__in">
+    <figure class="ab-owner" data-sc-in><img src="media/web/owner-john.jpg" alt="John DeFelice, owner of Camotes Village, smiling in the garden and holding a small terrier" loading="lazy"></figure>
+    <div data-sc-in data-sc-stagger="60">
+      <p class="sc-body ab-text">Whether you stay for a few nights or several months, I hope you discover what made me fall in love with this island.</p>
+      <p class="ab-sign">Camotes is where I chose to build my home. <em>It is my pleasure to share it with you.</em></p>
+      <p class="ab-name">John DeFelice<span>Owner, Camotes Village</span></p>
+    </div>
   </div>
 </section>
 </main>
 <section class="band sc-wrap" aria-labelledby="band-h">
   <div class="band__panel" data-sc-in>
     <h2 class="sc-display" id="band-h">Come and stay a while</h2>
-    <p>Every stay starts with a short, friendly chat.</p>
+    <p>Send your dates and the owner will reply personally.</p>
     <div class="band__actions">
       <a class="btn" href="inquire.html">Start an inquiry</a>
-      <a class="textlink" href="stay.html#rates">Long stays &amp; rates</a>
+      <a class="textlink" href="stay.html#long-stays">Long stays</a>
     </div>
   </div>
 </section>

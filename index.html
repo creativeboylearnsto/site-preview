@@ -148,6 +148,25 @@
     font: 400 16px/1.3 var(--text); letter-spacing: 0; text-transform: none; color: var(--ink);
     background: transparent; border: 0; padding: 0.1rem 0; width: 100%; min-height: 44px; appearance: none; -webkit-appearance: none;
   }
+  /* property slideshow beside "More than a holiday": one landscape photo at a time, arrows, thumbnails, swipe on phones */
+  .relax__visual:has(.pg) { display: block; }
+  .pg__main { position: relative; margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #2E3526; box-shadow: 0 30px 60px -30px rgba(40, 30, 20, 0.45); touch-action: pan-y; }
+  .pg__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease; }
+  .pg__img.is-on { opacity: 1; }
+  .pg__main figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; justify-content: space-between; gap: 1rem; padding: 48px 22px 16px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); color: #F4F1E8; font: 400 14px/1.2 var(--text); letter-spacing: 0.06em; pointer-events: none; }
+  .pg__nav { position: absolute; top: 50%; z-index: 2; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); background: rgba(20, 20, 16, 0.35); color: #fff; font: 300 28px/1 Georgia, serif; display: grid; place-items: center; padding: 0 0 3px; cursor: pointer; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .pg__nav:hover { background: rgba(20, 20, 16, 0.55); }
+  .pg__nav:focus-visible, .pg__thumbs button:focus-visible { outline: 2px solid #E6D9C3; outline-offset: 2px; }
+  .pg__prev { left: 16px; } .pg__next { right: 16px; }
+  .pg__thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+  .pg__thumbs button { padding: 0; border: 0; aspect-ratio: 16 / 10; overflow: hidden; opacity: 0.55; cursor: pointer; background: none; transition: opacity 0.2s; }
+  .pg__thumbs button:hover { opacity: 0.85; }
+  .pg__thumbs button[aria-current="true"] { opacity: 1; outline: 2px solid #8B6A4E; outline-offset: 2px; }
+  .pg__thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 760px) { .pg__thumbs { gap: 6px; } .pg__nav { width: 38px; height: 38px; font-size: 22px; } .pg__prev { left: 10px; } .pg__next { right: 10px; } .pg__main figcaption { padding: 36px 14px 12px; font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .pg__img { transition: none; } }
+  /* line breaks set for laptops only; phones let the heading wrap on its own */
+  @media (max-width: 760px) { .br-desk { display: none; } }
   .plan input:focus, .plan select:focus { outline: none; }
   /* month field: iOS Safari centres date values and Android Chrome pads them; pin the value to the left edge like the other fields */
   .plan input[type=month] { text-align: left; display: block; }
@@ -421,7 +440,7 @@
       <p class="eyebrow hero__eyebrow">Poro, Camotes Islands<span class="hero__eyebrow-more"> · Six cottages on a cliffside property</span></p>
       <h1><span>Where the cliff</span><span>meets the sea.</span></h1>
       <p class="hero__lede">Private cottages set back in a quiet garden, with a gazebo on the cliff for the sunset and clear, turquoise water below. Slow mornings, steady Starlink.</p>
-      <div class="hero__actions"><a class="pill" href="inquire.html">Check availability</a><a class="pill pill--glass" href="cottages.html">See the cottages</a></div>
+      <div class="hero__actions"><a class="pill" href="inquire.html">Start an inquiry</a><a class="pill pill--glass" href="cottages.html">See the cottages</a></div>
     </div>
 
     <ul class="values" aria-label="What it's like">
@@ -437,38 +456,32 @@
   <section class="relax wrap linen" aria-labelledby="relax-h">
     <div class="relax__grid">
       <div class="relax__copy in">
-        <h2 id="relax-h">Not a resort.<br><em>A quieter way to stay.</em></h2>
-        <p>Your own cottage with a kitchen, air-con, a TV and Starlink, a gazebo on a west-facing cliff for the sunset, and an island to explore at your own pace. Made for slow, quiet stays.</p>
+        <h2 id="relax-h">More than<br class="br-desk"> a holiday.<br><em>A place to feel<br class="br-desk"> at home.</em></h2>
+        <p>Six private, fully equipped cottages in a peaceful tropical garden overlooking the sea. Whether you're staying for a weekend, a month or longer, experience island life at your own pace.</p>
         <a class="pill pill--ghost" href="stay.html">Is this for you?</a>
       </div>
       <div class="relax__visual">
-        <form class="plan in" action="inquire.html" method="get" aria-labelledby="plan-h">
-          <div class="plan__head">
-            <img src="media/web/01-coast-thumb.jpg" width="300" height="168" alt="" aria-hidden="true">
-            <h3 id="plan-h">Plan your<br>stay</h3>
+        <div class="pg" role="region" aria-roledescription="carousel" aria-label="Photos of the property">
+          <figure class="pg__main">
+            <img class="pg__img is-on" src="media/web/pg-cliff-gazebo.jpg" alt="Camotes Village from the sea: the thatched gazebo on a green limestone cliff above clear turquoise water, a house among the trees above" data-cap="The gazebo on the cliff">
+            <img class="pg__img" src="media/web/pg-pool-above.jpg" alt="The pool from directly above: clear blue water, a rock waterfall at one end, a guest walking along the deck, and lawns and stone paths around it" loading="lazy" data-cap="The pool from above">
+            <img class="pg__img" src="media/web/pg-pool-sunset.jpg" alt="The pool at sunset under a pink and violet sky, a wind chime overhead, the sea and a cottage beyond the wooden railing" loading="lazy" data-cap="Sunset by the pool">
+            <img class="pg__img" src="media/web/pg-village-aerial.jpg" alt="The village from directly above: the pool, red roofs with solar panels, lawns and winding stone paths" loading="lazy" data-cap="The village from above">
+            <img class="pg__img" src="media/web/pg-room-sea.jpg" alt="The green-walled Amakan room: a queen bed under the fisherman painting, the sliding door open to the terrace and the sea" loading="lazy" data-cap="Out to the sea from Amakan">
+            <img class="pg__img" src="media/web/pg-kayak-cove.jpg" alt="A guest in a blue kayak on clear, shallow water off a small sandy cove below green cliffs, a fishing boat nearby" loading="lazy" data-cap="Kayaking to the cove">
+            <figcaption><span class="pg__cap" aria-live="polite">The gazebo on the cliff</span><span class="pg__count">1 / 6</span></figcaption>
+            <button class="pg__nav pg__prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+            <button class="pg__nav pg__next" type="button" aria-label="Next photo">&rsaquo;</button>
+          </figure>
+          <div class="pg__thumbs">
+          <button type="button" aria-label="Show photo 1: The gazebo on the cliff" aria-current="true"><img src="media/web/pg-cliff-gazebo.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Show photo 2: The pool from above"><img src="media/web/pg-pool-above.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Show photo 3: Sunset by the pool"><img src="media/web/pg-pool-sunset.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Show photo 4: The village from above"><img src="media/web/pg-village-aerial.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Show photo 5: Out to the sea from Amakan"><img src="media/web/pg-room-sea.jpg" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Show photo 6: Kayaking to the cove"><img src="media/web/pg-kayak-cove.jpg" alt="" loading="lazy"></button>
           </div>
-          <label>Arriving around<input type="month" name="arrival" required></label>
-          <label>Length of stay
-            <select name="stay" required>
-              <option value="About a month">About a month</option>
-              <option value="Two months or more">Two months or more</option>
-              <option value="About a week">About a week</option>
-              <option value="1 to 2 nights">1 to 2 nights</option>
-            </select>
-          </label>
-          <label>Who's coming
-            <select name="who">
-              <option>1 adult</option>
-              <option selected>2 adults</option>
-              <option>More than 2</option>
-            </select>
-          </label>
-          <button class="pill" type="submit">Message us on WhatsApp</button>
-          <small>Opens WhatsApp with your details. The owner replies personally.</small>
-        </form>
-        <figure class="relax__photo in" style="margin-top:0;margin-bottom:0">
-          <img src="media/web/88-amakan-room-sea.jpg" width="2000" height="1218" alt="Amakan: a bright, green-walled room with a queen bed under the fisherman painting, the sliding door open to the terrace and the blue sea" loading="lazy">
-        </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -487,9 +500,9 @@
       <div class="band__photo"><img src="media/web/21-bonfire-dusk.jpg" width="1400" height="1050" alt="A fire in a coral-stone pit at dusk, the sea behind the trees" loading="lazy"></div>
       <div class="band__copy">
         <h2 id="band-h">Planning a month<br><em>or more?</em></h2>
-        <p>Long stays are billed on the 1st of each month, and every one starts with a short conversation.</p>
+        <p>Send your dates and the owner will reply personally.</p>
         <div class="band__actions">
-          <a class="pill" href="stay.html#rates">Long stays &amp; rates</a>
+          <a class="pill" href="stay.html#long-stays">Long stays</a>
           <a class="pill pill--glass" href="inquire.html">Start an inquiry</a>
         </div>
       </div>
@@ -525,6 +538,28 @@
       // same tab: in-app browsers (Facebook, Instagram) block new tabs, which made the tap do nothing
       location.href = 'https://wa.me/639277667788?text=' + encodeURIComponent(text);
     });
+  })();
+  // property slideshow: arrows, thumbnails, arrow keys and swipe
+  (function () {
+    var root = document.querySelector('.pg');
+    if (!root) return;
+    var imgs = [].slice.call(root.querySelectorAll('.pg__img'));
+    var thumbs = [].slice.call(root.querySelectorAll('.pg__thumbs button'));
+    var cap = root.querySelector('.pg__cap'), count = root.querySelector('.pg__count'), at = 0;
+    function show(i) {
+      at = (i + imgs.length) % imgs.length;
+      imgs.forEach(function (im, n) { im.classList.toggle('is-on', n === at); if (n === at) im.loading = 'eager'; });
+      thumbs.forEach(function (t, n) { if (n === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      cap.textContent = imgs[at].dataset.cap; count.textContent = (at + 1) + ' / ' + imgs.length;
+    }
+    root.querySelector('.pg__prev').addEventListener('click', function () { show(at - 1); });
+    root.querySelector('.pg__next').addEventListener('click', function () { show(at + 1); });
+    thumbs.forEach(function (t, n) { t.addEventListener('click', function () { show(n); }); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+    var main = root.querySelector('.pg__main'), x0 = null;
+    main.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    main.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); });
+    main.addEventListener('pointercancel', function () { x0 = null; });
   })();
   // fade in once on entry; everything is visible if this never runs
   (function () {

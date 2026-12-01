@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stay with Us · Camotes Village</title>
-<meta name="description" content="Who Camotes Village suits, the house rhythm, how long stays work, rates and common questions.">
+<meta name="description" content="Who Camotes Village suits, the house rhythm, how booking works and common questions.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%234E5B3B'/><circle cx='16' cy='18' r='6' fill='%23E8E3D9'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,17 @@
 <link rel="stylesheet" href="bar.css">
 <link rel="stylesheet" href="photo-focus.css">
 <style>
+  /* Also available: motorbike rentals, illustration beside the text */
+  .moto { display: grid; grid-template-columns: 0.8fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .moto__art { margin: 0; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55); }
+  .moto__art { aspect-ratio: 1 / 1; }
+  .moto__art img { object-position: 50% 52%; } /* keeps the scooter in the middle of the square */
+  .moto__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .moto__h { font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.4rem); line-height: 1.05; margin: 1rem 0 1.1rem; }
+  .moto__copy .sc-body { max-width: 28rem; }
+  .moto__copy .btn { margin-top: 1.75rem; }
+  @media (max-width: 860px) { .moto { grid-template-columns: 1fr; } }
+
   .long-h2 { font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem); line-height: 1.05; margin-top: 1rem; }
   /* frame the hero on the low sun: it sits left of centre, a little above the middle */
   .fy-hero { object-position: 50% 40%; }
@@ -122,7 +133,7 @@
   <div class="split">
     <div data-sc-in><p class="label">The house rhythm</p></div>
     <ul class="lines" data-sc-in data-sc-stagger="40">
-      <li>Quiet hours from 9pm to <em class="placeholder">7 or 8am</em>, so everyone sleeps well</li>
+      <li>Quiet hours from 9pm to 8am, so everyone sleeps well</li>
       <li>A smoke-free property, indoors and out</li>
       <li>Music stays low by the pool, so everyone can hear the sea</li>
       <li>Raise a glass, and keep the evenings easy</li>
@@ -132,20 +143,10 @@
   </div>
 </section>
 
-<section class="block sc-wrap">
-  <div class="split">
-    <div data-sc-in><p class="label">Why we ask</p></div>
-    <div class="sc-stack" data-sc-in data-sc-stagger="60">
-      <p class="statement">Guests here join a small community with a rhythm.</p>
-      <p class="sc-body">That's why every long stay begins with a short, friendly chat. It's how we make sure the place you arrive at is the place you were hoping for.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block sc-wrap" aria-labelledby="long-h">
+<section class="block sc-wrap" aria-labelledby="long-h" id="long-stays">
   <div class="head__grid">
     <div data-sc-in data-sc-stagger="70">
-      <p class="label" id="long-h">Long stays &amp; rates</p>
+      <p class="label" id="long-h">Long stays</p>
       <h2 class="sc-display long-h2">Built for <em>a month or more.</em></h2>
     </div>
     <p class="sc-body" data-sc-in>Most guests stay weeks or months. Short stays are welcome too, and booking them is simpler.</p>
@@ -153,10 +154,10 @@
 </section>
 
 <section class="block sc-wrap" aria-labelledby="how-h">
-  <p class="label" id="how-h" data-sc-in>How long stays work</p>
+  <p class="label" id="how-h" data-sc-in>How booking works</p>
   <ol class="steps" data-sc-in data-sc-stagger="80">
-    <li><span class="n">1</span><h2 class="sc-display">Send an inquiry</h2><p class="sc-body">Your dates, who's coming, and a little about yourself.</p></li>
-    <li><span class="n">2</span><h2 class="sc-display">A short conversation</h2><p class="sc-body">A call or video chat to see if it's a good fit, before anything is paid.</p></li>
+    <li><span class="n">1</span><h2 class="sc-display">Send an inquiry</h2><p class="sc-body">Your check-in and check-out dates, and how many adults and children are coming.</p></li>
+    <li><span class="n">2</span><h2 class="sc-display">The owner replies</h2><p class="sc-body">A personal reply about your dates and the cottage that suits you.</p></li>
     <li><span class="n">3</span><h2 class="sc-display">Confirm and move in</h2><p class="sc-body">Settle the dates, pay, and arrive.</p></li>
   </ol>
 </section>
@@ -165,18 +166,25 @@
   <div class="split">
     <div data-sc-in>
       <p class="label" id="rates-h">Rates</p>
-      <p class="sc-body" style="margin-top:1rem"><b>Short stays:</b> linens and towels are ready for you.</p>
-      <p class="sc-body" style="margin-top:0.75rem"><b>Monthly stays:</b> Starlink is included. Live as you would at home. Electricity is billed by what you use, and you keep your cottage the way you like it.</p>
+      <p class="sc-body" style="margin-top:1rem">Rates depend on the cottage, your dates and how long you stay. Send us your dates and the owner will reply with current rates.</p>
+      <a class="btn" href="inquire.html" style="margin-top:1.5rem">Start an inquiry</a>
     </div>
-    <div class="table-wrap" data-sc-in>
-      <table>
-        <thead><tr><th scope="col">Stay length</th><th scope="col">Rate</th><th scope="col">Notes</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Short stay, 1 to 2 nights</th><td><em class="placeholder">rate</em></td><td>Simpler booking · linens and towels provided</td></tr>
-          <tr><th scope="row">Weekly</th><td><em class="placeholder">rate</em></td><td><em class="placeholder">notes</em></td></tr>
-          <tr><th scope="row">Monthly</th><td><em class="placeholder">rate</em></td><td>Billed on the 1st of each month · electricity by use</td></tr>
-        </tbody>
-      </table>
+    <div data-sc-in>
+      <p class="label">What's included</p>
+      <p class="sc-body" style="margin-top:1rem"><b>Short stays:</b> linens and towels are ready for you.</p>
+      <p class="sc-body" style="margin-top:0.75rem"><b>Monthly stays:</b> Starlink is included. Live as you would at home, and keep your cottage the way you like it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block sc-wrap" aria-labelledby="moto-h" id="motorbikes">
+  <div class="moto">
+    <figure class="moto__art" data-sc-in><img src="media/web/68-motorbike-coast-road.jpg" alt="A scooter parked on a coastal road, palms and green brush along the rail, the sea beyond" loading="lazy"></figure>
+    <div class="moto__copy" data-sc-in data-sc-stagger="60">
+      <p class="label">Also available</p>
+      <h2 class="sc-display moto__h" id="moto-h">Motorbike <em>rentals.</em></h2>
+      <p class="sc-body">Explore the island's beaches, lakes and caves at your own pace. Ask about a motorbike when you send your dates.</p>
+      <a class="btn" href="inquire.html">Ask about a motorbike</a>
     </div>
   </div>
 </section>
@@ -185,10 +193,9 @@
   <div class="split">
     <div data-sc-in><p class="label" id="faq-h">Common questions</p></div>
     <div class="faq" data-sc-in data-sc-stagger="40">
-      <details><summary>What's included in the monthly rate?</summary><p>Your own cottage and everything in it, Starlink internet, plus the pool, the gazebo on the cliff and the grounds. Electricity is billed separately, by what you use, and the cleaning is yours, so the cottage runs like a home of your own.</p></details>
-      <details><summary>How do payments work?</summary><p>Monthly stays are billed on the 1st of each month. <em class="placeholder">Payment methods to come</em></p></details>
-      <details><summary>Can I extend my stay?</summary><p><em class="placeholder">Answer to come</em></p></details>
-      <details><summary>What's the cancellation policy?</summary><p><em class="placeholder">Answer to come</em></p></details>
+      <details><summary>How much does a stay cost?</summary><p>Rates depend on the cottage, your dates and how long you stay. <a href="inquire.html">Send us your dates</a> and the owner will reply with current rates.</p></details>
+      <details><summary>What's included in a stay?</summary><p>Your own cottage and everything in it, Starlink internet, plus the pool, the gazebo on the cliff and the grounds.</p></details>
+      <details><summary>How do payments work?</summary><p>Payment details depend on your stay. The owner will go through them with you when you inquire.</p></details>
       <details><summary>How many people can stay in a cottage?</summary><p>The 2 Story House, Gray House, Amakan 1 and Amakan 2 each sleep two in a queen bed. The Eco House and the Backpacker's House are made for one. Coming with more people? Ask us and we will see what we can arrange.</p></details>
     </div>
   </div>
@@ -197,10 +204,10 @@
 <section class="band sc-wrap" aria-labelledby="band-h">
   <div class="band__panel" data-sc-in>
     <h2 class="sc-display" id="band-h">Sounds like you?</h2>
-    <p>Send an inquiry and we'll set up a short chat.</p>
+    <p>Send your dates and the owner will reply personally.</p>
     <div class="band__actions">
       <a class="btn" href="inquire.html">Start an inquiry</a>
-      <a class="textlink" href="stay.html#rates">Long stays &amp; rates</a>
+      <a class="textlink" href="stay.html#long-stays">Long stays</a>
     </div>
   </div>
 </section>
