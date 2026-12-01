@@ -366,7 +366,10 @@
   .hero__eyebrow { margin: 0 0 1.4rem; color: #F4F1E8; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
   .hero__eyebrow::before { content: none; display: none; }
   @media (max-width: 760px) { .hero__eyebrow-more { display: none; } }
-  @media (max-width: 760px) { .hero .hero__img { object-position: 39% 58%; transform-origin: 39% 58%; scale: 1.02; } }
+  @media (max-width: 760px) { .hero .hero__img { object-position: 45% 100%; transform-origin: 45% 100%; scale: 1.31; } }
+  /* phones: keep the hero at least as tall as the screen it was framed on (iPhone 12, 743px),
+     so on shorter Safari views the text sits below the gazebo instead of over it */
+  @media (max-width: 760px) { .hero .hero__panel { min-height: max(88svh, 743px); } }
   .linen { margin-top: 0; }
   /* the first section after the hero: a shorter step down from the photo */
   .relax.linen { padding-top: clamp(3rem, 5.5vw, 5rem); }
