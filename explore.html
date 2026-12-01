@@ -15,6 +15,63 @@
 <link rel="stylesheet" href="bar.css">
 <link rel="stylesheet" href="photo-focus.css">
 <style>
+  /* Friendly advice: one photo of the coconut road stays pinned while John's tips change as you scroll.
+     Without JavaScript, or with reduced motion, it is a photo banner with the tips as a list. */
+  .ride { position: relative; background: #1F251A; color: #F4F1E8; --sc-ink: #F4F1E8; --sc-ink-soft: #D3CAB6; --sc-hairline: rgba(244, 241, 232, 0.18); }
+  .ride__stage { position: relative; height: clamp(320px, 52vw, 640px); overflow: hidden; }
+  .ride__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 53% 50%; display: block; filter: brightness(65%); } /* darkened 35% (set with the tuning tool) */
+  .ride__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 16, 0.15), rgba(20, 26, 16, 0.65)); }
+  .ride__content { padding-block: clamp(3rem, 6vw, 5rem); }
+  .ride .label { color: #E6D9C3; }
+  .ride .advice__title em { color: #E6D9C3; }
+  .ride .advice li { border-top-color: rgba(244, 241, 232, 0.18); }
+  .ride .advice h3::before { color: #C9BFA8; }
+  .ride .advice p, .ride .advice__close .sc-body { color: #D9D2C2; }
+  .ride .advice__sign span { color: #C9BFA8; }
+
+  /* live: a tall track; the stage (photo and text together) is pinned, so nothing shows outside the section */
+  .ride.is-live { height: calc(100svh * 6); }
+  .ride.is-live .ride__stage { position: sticky; top: 0; height: 100svh; }
+  .ride.is-live .ride__shade { background: linear-gradient(90deg, rgba(16, 22, 13, 0.62) 0%, rgba(16, 22, 13, 0.15) 45%, rgba(16, 22, 13, 0.15) 60%, rgba(16, 22, 13, 0.55) 100%); }
+  .ride.is-live .ride__content { position: absolute; inset: 0; padding: 0; max-width: none; }
+  .ride.is-live .advice__head, .ride.is-live .advice li, .ride.is-live .advice__close { position: absolute; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s; }
+  .ride.is-live .is-on { opacity: 1 !important; visibility: visible !important; transform: none !important; transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s; }
+  .ride.is-live .advice__head { left: 50%; top: 50%; translate: -50% -50%; width: min(44rem, 88vw); text-align: center; text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55); }
+  .ride.is-live .advice__head .label { justify-content: center; }
+  .ride.is-live .advice__head::before { content: ""; position: absolute; inset: -45% -25%; z-index: -1; background: radial-gradient(closest-side, rgba(16, 22, 13, 0.62), rgba(16, 22, 13, 0)); pointer-events: none; }
+  .ride.is-live .advice__head .label { color: #F4F1E8; }
+  .ride.is-live .advice__head .label::after { content: ""; flex: none; width: 44px; height: 1px; background: currentColor; opacity: 0.6; }
+  .ride.is-live .advice { margin: 0; display: block; }
+  .ride.is-live .advice li { top: 50%; translate: 0 -50%; width: min(26rem, 38vw); border: 0; padding: 1.4rem 1.5rem; background: rgba(20, 26, 16, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .ride.is-live .advice li:nth-child(odd) { left: clamp(20px, 6vw, 88px); }
+  .ride.is-live .advice li:nth-child(even) { right: clamp(20px, 6vw, 88px); }
+  .ride.is-live .advice__close { left: 50%; bottom: clamp(2rem, 8vh, 5rem); translate: -50% 0; width: min(44rem, 88vw); margin: 0; padding: 1.6rem 1.8rem; background: rgba(20, 26, 16, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .ride__progress { display: none; }
+  .ride.is-live .ride__progress { display: block; position: absolute; left: 50%; bottom: 14px; translate: -50% 0; margin: 0; font: 500 11px/1 var(--sc-font-text); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244, 241, 232, 0.75); }
+  @media (max-width: 760px) {
+    .ride.is-live .ride__shade { background: linear-gradient(180deg, rgba(16, 22, 13, 0.55) 0%, rgba(16, 22, 13, 0.1) 35%, rgba(16, 22, 13, 0.1) 50%, rgba(16, 22, 13, 0.7) 100%); }
+    .ride.is-live .advice__head { top: 12vh; bottom: auto; translate: 0 0; right: 20px; left: 20px; width: auto; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); }
+    .ride.is-live .advice__title { font-size: 2.1rem; }
+    .ride.is-live .advice li, .ride.is-live .advice li:nth-child(odd), .ride.is-live .advice li:nth-child(even) { left: 16px; right: 16px; width: auto; top: auto; bottom: 7vh; translate: 0 0; padding: 1.1rem 1.2rem; }
+    .ride.is-live .advice__close { bottom: 7vh; width: calc(100% - 32px); padding: 1.2rem; }
+    .ride.is-live .advice__close .statement { font-size: 1.25rem; }
+  }
+  /* friendly advice from John */
+  .advice__head { max-width: 46rem; }
+  .advice__title { font-size: clamp(2.2rem, 1.3rem + 2.8vw, 3.8rem); line-height: 1.08; margin: 1rem 0 0; }
+  .advice { list-style: none; padding: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 5vw, 4.5rem); counter-reset: tip; }
+  .advice li { border-top: 1px solid var(--sc-hairline); padding-top: 1.1rem; counter-increment: tip; }
+  .advice h3 { margin: 0 0 0.5rem; font: 400 var(--sc-t-lg)/1.3 var(--sc-font-display); }
+  .advice h3::before { content: counter(tip, decimal-leading-zero); display: block; margin-bottom: 0.35rem; font: 500 11px/1 var(--sc-font-text); letter-spacing: 0.2em; color: var(--sc-ink-soft); }
+  .advice p { margin: 0; }
+  .advice a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .advice__close { max-width: 44rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; text-align: center; }
+  .advice__close .statement { margin: 0 auto; max-width: none; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.3; }
+  .advice__close .sc-body { margin-top: 1rem; }
+  .advice__sign { margin: 1.6rem 0 0; font: 500 13px/1.4 var(--sc-font-text); letter-spacing: 0.16em; text-transform: uppercase; }
+  .advice__sign span { display: block; margin-top: 0.3rem; font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: var(--sc-ink-soft); font-size: 14px; }
+  .advice__sign a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .advice { grid-template-columns: 1fr; } }
   .map { margin: 0; }
   .map img { width: 100%; height: auto; display: block; border-radius: var(--r-lg); } /* the whole map shows, uncropped: Cebu, Leyte and Bohol all in view */
   .routes li { display: grid; grid-template-columns: 11rem 1fr; gap: var(--sc-4); }
@@ -126,6 +183,36 @@
     </div>
   </div>
 </section>
+
+<section class="ride" aria-labelledby="advice-h">
+  <div class="ride__stage">
+    <picture>
+      <source media="(max-width: 760px)" srcset="media/web/road-coconut-tall.jpg">
+      <img class="ride__photo" src="media/web/road-coconut-1400.jpg" srcset="media/web/road-coconut-1400.jpg 1400w, media/web/road-coconut-2400.jpg 2400w" sizes="100vw" alt="From above: a rider on a scooter heading down a narrow road between tall coconut palms" loading="lazy">
+    </picture>
+    <div class="ride__shade" aria-hidden="true"></div>
+  </div>
+  <div class="ride__content sc-wrap">
+  <div class="advice__head" data-sc-in>
+    <p class="label">Friendly advice</p>
+    <h2 class="sc-display advice__title" id="advice-h">A few things from someone who <em>actually lives here.</em></h2>
+  </div>
+  <ol class="advice" data-sc-in data-sc-stagger="50">
+      <li><h3>Don't come to Camotes expecting another Boracay or Cebu City.</h3><p class="sc-body">Camotes has its own personality, its own pace, and its own charm. That's precisely what makes it special.</p></li>
+      <li><h3>Don't try to see everything in one day.</h3><p class="sc-body">Visit the caves, spend some time at Lake Danao, enjoy the beaches, but leave yourself enough time to simply do nothing. Not every hour of your holiday needs to be planned.</p></li>
+      <li><h3>Eat where the locals eat.</h3><p class="sc-body">Stop at a roadside carinderia, try freshly grilled fish, buy a coconut from a roadside vendor, or enjoy some freshly baked pandesal in the morning. Good food doesn't need to come from an expensive restaurant.</p></li>
+      <li><h3><a href="stay.html#motorbikes">Rent a scooter</a> if you're comfortable riding one.</h3><p class="sc-body">Explore the little barangays, take the occasional unfamiliar road, and discover places that aren't mentioned in the tourist guides. Wear a helmet and remember that dogs, chickens, and the occasional goat may have very different ideas about who owns the road.</p></li>
+      <li><h3>Bring some cash.</h3><p class="sc-body">Check the ferry schedules. Don't expect everything to operate exactly on time. Internet connections around the island can be unpredictable, and sometimes the weather has plans of its own. A little patience goes a long way here.</p></li>
+      <li><h3>Take time to meet the local people.</h3><p class="sc-body">Smile, say hello, and learn a few words of Bisaya. If someone invites you to sit down and chat, don't be in such a hurry to get somewhere else. The people you meet may become your favorite memories of Camotes.</p></li>
+      <li><h3>And whatever you do, make time for a sunset.</h3><p class="sc-body">Find a quiet spot overlooking the sea, put your phone away, and simply enjoy the moment.</p></li>
+  </ol>
+  <div class="advice__close" data-sc-in>
+    <p class="statement">Camotes is not a place you need to rush through. It's a place to slow down, breathe a little deeper, and remember that life doesn't always have to be so complicated.</p>
+    <p class="sc-body">Come with an open mind, a flexible schedule, and a willingness to slow down. Let Camotes be Camotes.</p>
+    <p class="advice__sign">John DeFelice<span>Owner, Camotes Village · <a href="about.html">Read his story</a></span></p>
+  </div>
+  </div>
+</section>
 </main>
 <section class="band sc-wrap" aria-labelledby="band-h">
   <div class="band__panel" data-sc-in>
@@ -145,5 +232,27 @@
 <script>ScrollCraft.mount(document.body);</script>
 <script src="bar.js" defer></script>
 <script src="parallax.js" defer></script>
+<script>
+/* Friendly advice: the photo stays pinned and scrolling steps through the heading, John's tips and his closing; skipped for reduced motion */
+(function () {
+  var sec = document.querySelector('.ride');
+  if (!sec || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var stage = sec.querySelector('.ride__stage'), content = sec.querySelector('.ride__content');
+  stage.appendChild(content); // text lives inside the pinned stage, so it can never sit over the section above
+  var head = sec.querySelector('.advice__head'), tips = [].slice.call(sec.querySelectorAll('.advice li')), close = sec.querySelector('.advice__close');
+  var steps = [head].concat(tips, [close]), bar = document.createElement('p');
+  bar.className = 'ride__progress'; bar.setAttribute('aria-hidden', 'true'); content.appendChild(bar);
+  function tick() {
+    var r = sec.getBoundingClientRect(), total = sec.offsetHeight - window.innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / total));
+    var at = Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999));
+    steps.forEach(function (el, n) { el.classList.toggle('is-on', n === at); });
+    bar.textContent = at > 0 && at <= tips.length ? 'Tip ' + at + ' of ' + tips.length : '';
+  }
+  sec.classList.add('is-live'); tick();
+  var raf = 0; window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; tick(); }); }, { passive: true });
+  window.addEventListener('resize', tick);
+})();
+</script>
 </body>
 </html>
