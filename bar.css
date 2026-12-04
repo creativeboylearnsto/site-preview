@@ -78,9 +78,9 @@
   .head--photo { min-height: calc(78svh + var(--bar-h)); padding-top: calc(var(--bar-h) + 2.5rem); }
 }
 
-/* Dream Avenue (Muntab_Art) for the logo and the big headings.
-   Licence still to be bought before launch: the file came from a free-download site.
+/* Bodoni Moda (Google Fonts, free for commercial use) for the logo and the big headings.
+   It replaced Dream Avenue, which needed a paid licence. The optical size is pinned low
+   so the hairlines stay thick enough to read over dark photos and on phones.
    Card titles (h3), scene lines and body text stay in Cormorant Garamond and Jost. */
-@font-face { font-family: "Dream Avenue"; src: url("media/fonts/dream-avenue.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 .cv-bar__mark,
-h1, h2 { font-family: "Dream Avenue", "Cormorant Garamond", Georgia, serif !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+h1, h2 { font-family: "Bodoni Moda", "Cormorant Garamond", Georgia, serif !important; font-weight: 400 !important; letter-spacing: 0 !important; font-optical-sizing: none; font-variation-settings: "opsz" 14; }
